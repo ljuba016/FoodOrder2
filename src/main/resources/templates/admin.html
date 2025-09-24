@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h1 th:text="${message}">Dobrodošli na Admin Panel!</h1>
+
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <a th:href="@{/admin/users}" class="btn btn-primary" style="flex: 1; text-align:center;">Upravljanje korisnicima</a>
+        <a th:href="@{/admin/restaurants}" class="btn btn-primary" style="flex: 1; text-align:center;">Upravljanje restoranima</a>
+        <a th:href="@{/admin/orders}" class="btn btn-primary" style="flex: 1; text-align:center;">Upravljanje narudžbinama</a>
+    </div>
+</div>
+</body>
+</html>

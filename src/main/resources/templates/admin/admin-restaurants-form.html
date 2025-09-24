@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Restoran Forma</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h2 th:text="${restaurant.id != null} ? 'Izmena restorana' : 'Dodavanje restorana'"></h2>
+    <form th:action="@{${restaurant.id != null} ? '/admin/restaurants/edit/' + ${restaurant.id} : '/admin/restaurants/add'}"
+          th:object="${restaurant}" method="post">
+        <div>
+            <label>Naziv</label>
+            <input type="text" th:field="*{name}" required/>
+        </div>
+        <div>
+            <label>Adresa</label>
+            <input type="text" th:field="*{address}" required/>
+        </div>
+        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Orders</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h2>My Orders</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Restaurant</th>
+            <th>Total Price</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="o : ${orders}">
+            <td th:text="${o.id}"></td>
+            <td th:text="${o.items[0].menuItem.restaurant.name}"></td>
+            <td th:text="${o.totalPrice}"></td>
+            <td th:text="${o.status}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

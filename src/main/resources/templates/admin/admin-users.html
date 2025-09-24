@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Korisnici</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h2>Korisnici</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Ime</th>
+            <th>Role</th>
+            <th>Akcije</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}"></td>
+            <td th:text="${user.email}"></td>
+            <td th:text="${user.fullName}"></td>
+            <td th:text="${user.role}"></td>
+            <td>
+                <a th:href="@{'/admin/users/edit/' + ${user.id}}" class="btn btn-primary">Izmeni</a>
+                <a th:href="@{'/admin/users/delete/' + ${user.id}}" class="btn btn-danger"
+                   onclick="return confirm('Da li ste sigurni?')">Obriši</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

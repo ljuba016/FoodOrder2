@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Narudžbine</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h2>Narudžbine</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Korisnik</th>
+            <th>Restoran</th>
+            <th>Hrana</th>
+            <th>Količina</th>
+            <th>Status</th>
+            <th>Akcije</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${orders}">
+            <td th:text="${order.id}"></td>
+            <td th:text="${order.user.email}"></td>
+            <td>
+                <ul>
+                    <li th:each="item : ${order.items}" th:text="${item.menuItem.restaurant.name}"></li>
+                </ul>
+            </td>
+            <td>
+                <ul>
+                    <li th:each="item : ${order.items}" th:text="${item.menuItem.name + ' (' + item.quantity + ')'}"></li>
+                </ul>
+            </td>
+            <td th:text="${order.status}"></td>
+            <td>
+                <a th:href="@{'/admin/orders/view/' + ${order.id}}" class="btn btn-primary">Detalji</a>
+                <a th:href="@{'/admin/orders/delete/' + ${order.id}}" class="btn btn-danger"
+                   onclick="return confirm('Da li ste sigurni?')">Obriši</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

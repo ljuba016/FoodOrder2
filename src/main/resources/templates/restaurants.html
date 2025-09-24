@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurants</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h1>Lista restorana</h1>
+    <div th:each="restaurant : ${restaurants}" class="restaurant-card">
+        <h2 th:text="${restaurant.name}">Naziv restorana</h2>
+        <p th:text="${restaurant.description}">Opis restorana</p>
+        <p><strong>Adresa:</strong> <span th:text="${restaurant.address}">Adresa</span></p>
+        <p><strong>Telefon:</strong> <span th:text="${restaurant.phone}">Telefon</span></p>
+        <a th:href="@{/restaurants/{id}/view(id=${restaurant.id})}" class="btn btn-primary">Pogledaj meni</a>
+    </div>
+</div>
+</body>
+</html>

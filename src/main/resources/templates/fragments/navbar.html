@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar">
+
+    <ul style="display:flex; list-style:none; gap:1rem;">
+
+        <li sec:authorize="!isAuthenticated()">
+            <a th:href="@{/login}">Login</a>
+        </li>
+        <li sec:authorize="!isAuthenticated()">
+            <a th:href="@{/register}">Register</a>
+        </li>
+
+        <li sec:authorize="isAuthenticated()">
+            <a th:href="@{/restaurants}">Restaurants</a>
+        </li>
+        <li sec:authorize="isAuthenticated()">
+            <a th:href="@{/orders/view}">Orders</a>
+        </li>
+        <li sec:authorize="isAuthenticated()">
+            <span>Zdravo, <span sec:authentication="name"></span>!</span>
+        </li>
+
+        <li sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/admin}">Admin Panel</a>
+        </li>
+
+        <li sec:authorize="isAuthenticated()">
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger">Logout</button>
+            </form>
+        </li>
+    </ul>
+</nav>
+</body>
+</html>

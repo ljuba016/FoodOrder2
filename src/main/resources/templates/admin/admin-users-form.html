@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Korisnik Forma</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+
+
+
+    <form th:action="${user.id != null} ? @{/admin/users/edit/{id}(id=${user.id})} : @{/admin/users/add}"
+          th:object="${user}" method="post">
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" th:field="*{email}" required/>
+        </div>
+        <div class="mb-3">
+            <label>Ime</label>
+            <input type="text" class="form-control" th:field="*{fullName}" required/>
+        </div>
+        <div class="mb-3">
+            <label>Rola</label>
+            <select th:field="*{role.id}" class="form-select">
+                <option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.name}"></option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+        <a th:href="@{/admin/users}" class="btn btn-secondary">Nazad</a>
+    </form>
+</div>
+</body>
+</html>

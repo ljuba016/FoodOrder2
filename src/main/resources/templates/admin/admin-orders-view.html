@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Detalji narudžbine</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h3>Stavke narudžbine</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>Hrana</th>
+            <th>Količina</th>
+            <th>Cena po komadu</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${order.items}">
+            <td th:text="${item.itemNameSnapshot}"></td>
+            <td th:text="${item.quantity}"></td>
+            <td th:text="${item.priceAtOrder}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <a th:href="@{/admin/orders}" class="btn btn-secondary">Nazad</a>
+</div>
+</body>
+</html>
